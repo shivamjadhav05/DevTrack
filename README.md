@@ -192,3 +192,11 @@ I reviewed the generated findings to improve my understanding of the application
 - Email verification and password reset functionality are not implemented.
 - Logout clears the authentication token on the client side; server-side token revocation is not implemented.
 - Render's free tier may introduce a delay when the backend wakes up after inactivity.
+
+
+
+## Screenshots
+
+### Dashboard
+
+![DevTrack Dashboard](./screenshot/dashboard.png)
