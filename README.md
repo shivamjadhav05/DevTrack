@@ -159,3 +159,22 @@ All routes except `/api/health` and `/api/auth/register|login` need an `Authoriz
 | Project teams | `GET /api/project-teams`, `GET /api/project-teams/workload`, `GET /api/project-teams/:projectId`, `POST /:projectId/members`, `PATCH/DELETE /:projectId/members/:memberId`, `PUT/DELETE /:projectId/manager` |
 | Dashboard     | `GET /api/dashboard/stats`                                                                                                                                                                                             |
 | Activity      | `GET /api/activities`                                                                                                                                                                                                  |
+
+
+## AI-Assisted Development Experience (Code0)
+
+I used the Code0 VS Code extension to review and understand the DevTrack application.
+
+### Activities Performed
+
+1. **Architecture Analysis:** Reviewed the overall MERN architecture, frontend, backend, database and API communication.
+2. **Backend API Analysis:** Reviewed REST API endpoints, HTTP methods, controllers, CRUD operations and ownership checks.
+3. **Authentication & Authorization Review:** Reviewed registration, login, password hashing, JWT authentication, protected routes and logout.
+4. **MongoDB Models Review:** Examined Mongoose models, relationships, references, validation rules, indexes and deletion handling.
+5. **Testing & Bug Review:** Reviewed existing testing infrastructure, API validation, error handling and important application workflows.
+
+### How Code0 Helped
+
+Code0 helped me explore the existing codebase, understand implementation details and identify areas requiring further testing.
+
+I reviewed the generated findings to improve my understanding of the application.
