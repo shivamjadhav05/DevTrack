@@ -2,8 +2,8 @@
 
 DevTrack is a MERN (MongoDB, Express, React, Node.js) workspace for tracking software projects, tasks, deployments and the people who work on them.
 
-- **Live app:** _add your Vercel URL here_
-- **API:** _add your Render URL here_ (health check: `/api/health`)
+- **Live app:** https://dev-track-gamma-weld.vercel.app
+- **API:** https://devtrack-igy5.onrender.com (health check: `/api/health`
 
 ## Features
 
@@ -31,12 +31,12 @@ DevTrack is a MERN (MongoDB, Express, React, Node.js) workspace for tracking sof
 
 ## Tech stack
 
-| Part     | Stack |
-| -------- | ----- |
-| Frontend | React 19, Vite, React Router 7, Axios, Lucide icons |
+| Part     | Stack                                                         |
+| -------- | ------------------------------------------------------------- |
+| Frontend | React 19, Vite, React Router 7, Axios, Lucide icons           |
 | Backend  | Node.js 20+, Express 5, Mongoose 9, JWT, bcrypt, Helmet, CORS |
-| Database | MongoDB Atlas |
-| Hosting  | Vercel (frontend), Render (backend) |
+| Database | MongoDB Atlas                                                 |
+| Hosting  | Vercel (frontend), Render (backend)                           |
 
 ## Project structure
 
@@ -90,19 +90,19 @@ Optional demo data: set `SEED_DEMO_EMAIL` and `SEED_DEMO_PASSWORD` in `backend/.
 
 ### Backend (`backend/.env` locally, Render dashboard in production)
 
-| Variable         | Required | Description |
-| ---------------- | -------- | ----------- |
-| `MONGO_URI`      | yes | Atlas connection string, with `/devtrack` as the database name |
-| `JWT_SECRET`     | yes | At least 32 random characters |
-| `JWT_EXPIRES_IN` | no  | Token lifetime (default `7d`) |
-| `CLIENT_URL`     | yes in production | Allowed frontend origin(s), comma-separated, no trailing slash |
-| `NODE_ENV`       | yes in production | `production` hides error details and enables proxy trust |
-| `PORT`           | no  | Set automatically by Render (default `5000` locally) |
+| Variable           | Required          | Description                                                      |
+| ------------------ | ----------------- | ---------------------------------------------------------------- |
+| `MONGO_URI`      | yes               | Atlas connection string, with `/devtrack` as the database name |
+| `JWT_SECRET`     | yes               | At least 32 random characters                                    |
+| `JWT_EXPIRES_IN` | no                | Token lifetime (default `7d`)                                  |
+| `CLIENT_URL`     | yes in production | Allowed frontend origin(s), comma-separated, no trailing slash   |
+| `NODE_ENV`       | yes in production | `production` hides error details and enables proxy trust       |
+| `PORT`           | no                | Set automatically by Render (default `5000` locally)           |
 
 ### Frontend (Vercel dashboard)
 
-| Variable       | Required | Description |
-| -------------- | -------- | ----------- |
+| Variable         | Required          | Description                                                                  |
+| ---------------- | ----------------- | ---------------------------------------------------------------------------- |
 | `VITE_API_URL` | yes in production | Backend address without `/api`, e.g. `https://devtrack-api.onrender.com` |
 
 `.env` files are git-ignored. Only the `.env.example` templates are committed.
@@ -116,24 +116,24 @@ Optional demo data: set `SEED_DEMO_EMAIL` and `SEED_DEMO_PASSWORD` in `backend/.
 
 ### 2. Backend on Render (Web Service)
 
-| Setting | Value |
-| ------- | ----- |
-| Root Directory | `backend` |
-| Runtime | Node |
-| Build Command | `npm install` |
-| Start Command | `npm start` |
+| Setting           | Value           |
+| ----------------- | --------------- |
+| Root Directory    | `backend`     |
+| Runtime           | Node            |
+| Build Command     | `npm install` |
+| Start Command     | `npm start`   |
 | Health Check Path | `/api/health` |
 
 Add the backend environment variables listed above, with `NODE_ENV=production` and `CLIENT_URL=https://<your-app>.vercel.app`.
 
 ### 3. Frontend on Vercel
 
-| Setting | Value |
-| ------- | ----- |
-| Root Directory | `frontend` |
-| Framework Preset | Vite |
-| Build Command | `npm run build` |
-| Output Directory | `dist` |
+| Setting          | Value             |
+| ---------------- | ----------------- |
+| Root Directory   | `frontend`      |
+| Framework Preset | Vite              |
+| Build Command    | `npm run build` |
+| Output Directory | `dist`          |
 
 Add `VITE_API_URL=https://<your-api>.onrender.com`, then redeploy whenever it changes, because Vite reads it at build time. `frontend/vercel.json` sends every route to `index.html`, so refreshing a deep link such as `/tasks` works.
 
@@ -149,13 +149,13 @@ Render's free tier sleeps after 15 minutes of inactivity, so the first request a
 
 All routes except `/api/health` and `/api/auth/register|login` need an `Authorization: Bearer <token>` header.
 
-| Resource | Endpoints |
-| -------- | --------- |
-| Auth | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` |
-| Projects | `GET/POST /api/projects`, `GET/PUT/DELETE /api/projects/:id` |
-| Tasks | `GET/POST /api/tasks`, `GET/PUT/DELETE /api/tasks/:id`, `PATCH /api/tasks/:id/status` |
-| Deployments | `GET/POST /api/deployments`, `GET/PUT/DELETE /api/deployments/:id` |
-| Team members | `GET/POST /api/team-members`, `GET/PUT/DELETE /api/team-members/:id` |
+| Resource      | Endpoints                                                                                                                                                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Auth          | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`                                                                                                                                              |
+| Projects      | `GET/POST /api/projects`, `GET/PUT/DELETE /api/projects/:id`                                                                                                                                                         |
+| Tasks         | `GET/POST /api/tasks`, `GET/PUT/DELETE /api/tasks/:id`, `PATCH /api/tasks/:id/status`                                                                                                                              |
+| Deployments   | `GET/POST /api/deployments`, `GET/PUT/DELETE /api/deployments/:id`                                                                                                                                                   |
+| Team members  | `GET/POST /api/team-members`, `GET/PUT/DELETE /api/team-members/:id`                                                                                                                                                 |
 | Project teams | `GET /api/project-teams`, `GET /api/project-teams/workload`, `GET /api/project-teams/:projectId`, `POST /:projectId/members`, `PATCH/DELETE /:projectId/members/:memberId`, `PUT/DELETE /:projectId/manager` |
-| Dashboard | `GET /api/dashboard/stats` |
-| Activity | `GET /api/activities` |
+| Dashboard     | `GET /api/dashboard/stats`                                                                                                                                                                                             |
+| Activity      | `GET /api/activities`                                                                                                                                                                                                  |
