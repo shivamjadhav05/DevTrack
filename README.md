@@ -75,7 +75,7 @@ DevTrack/
 
 Prerequisites: Node.js 20 or later, and a MongoDB Atlas cluster (the free tier works).
 
-```bash
+```PowerShell
 # 1. Backend
 cd backend
 Copy-Item .env.example .env      # then fill in MONGO_URI and JWT_SECRET
@@ -185,16 +185,42 @@ During the development of DevTrack, AI-assisted tools were used to understand ap
 
 **Outcome:** Improved task status handling and prevented redundant updates.
 
-### 2. Deployment Date Validation Review
+### 2. Deployment Date Validation
 
-- Used Code0 to begin reviewing deployment date validation.
-- Inspected backend resource validators and schema definitions.
-- Planned to examine empty dates, invalid date values, and frontend-backend validation consistency.
-- The frontend inspection was not completed during this session.
+- Used Code0 to identify an issue in the Deployment Management date input.
+- Found that the year field could accept more than four digits, allowing invalid year values such as `123456`.
+- Reviewed the frontend deployment form and identified the need for stricter date validation.
+- Added a maximum date limit (`9999-12-31`) and a four-digit year format check.
+- Applied validation to both deployment creation and deployment editing.
 
-**Outcome:** Identified deployment date validation as an area requiring further review.
+**Independent Verification:** Reviewed the validation logic and checked the expected behavior for valid and invalid date formats.
 
-### 3. Project Architecture Exploration
+**Outcome:** Improved deployment date validation to prevent dates with more than four year digits.
+
+### 3. Project Progress Calculation Fix
+
+- Used Code0 to identify an issue in the project progress calculation.
+- Found that changing task status from `Todo` to `In Progress` or `In Review` did not update the project progress, which remained at 0%.
+- The progress calculation only reflected 100% when all relevant tasks were marked as `Completed`.
+- Reviewed and corrected the project progress calculation to ensure task status changes are properly reflected in overall project progress.
+- Manually tested the progress behavior with different task statuses.
+
+**Independent Verification:** Tested task status changes and verified that project progress updates correctly.
+
+**Outcome:** Fixed project progress calculation and improved the accuracy of project progress tracking.
+
+### 4. Task Form State Management Fix
+
+- Used Code0 to identify an issue with task creation and editing workflows.
+- Found that after editing and saving an existing task, opening the Create Task form sometimes displayed the previous task's Edit form.
+- Identified incorrect form state handling between the create and edit workflows.
+- Fixed the issue to ensure that the correct form opens based on the selected action.
+
+**Independent Verification:** Tested the workflow by editing an existing task, saving it, and then opening the Create Task form.
+
+**Outcome:** Fixed the form state issue and ensured that task creation and editing workflows work independently.
+
+### 5. Project Architecture Exploration
 
 - Attempted to use Code0 to analyze the DevTrack MERN repository.
 - Prepared analysis requirements covering React components, Express APIs, MongoDB models, authentication, and frontend-backend communication.
@@ -204,7 +230,7 @@ During the development of DevTrack, AI-assisted tools were used to understand ap
 
 ### Independent Verification
 
-The task status update improvement was independently implemented and manually tested. Other AI-assisted suggestions and analysis attempts were evaluated based on their available results.
+All four improvements were reviewed and independently verified through code inspection and manual testing. The verification covered task status updates, deployment date validation, project progress calculation, and task form state management.
 
 ## Testing
 
