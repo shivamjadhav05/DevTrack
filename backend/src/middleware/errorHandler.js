@@ -34,11 +34,14 @@ export default function errorHandler(err, req, res, next) {
 
   if (statusCode >= 500) {
     console.error(err);
+    // Don't reveal internal error details to clients in production
+    if (env.isProduction) message = "Internal server error";
   }
 
   res.status(statusCode).json({
     success: false,
     message,
+    ...(err.details ? { errors: err.details } : {}),
     ...(env.isProduction ? {} : { stack: err.stack }),
   });
 }
