@@ -178,3 +178,17 @@ I used the Code0 VS Code extension to review and understand the DevTrack applica
 Code0 helped me explore the existing codebase, understand implementation details and identify areas requiring further testing.
 
 I reviewed the generated findings to improve my understanding of the application.
+
+
+## Testing
+
+- The source code was reviewed for API validation, authentication, authorization and error handling using Code0.
+- No automated test suite is currently configured in the repository.
+- Manual testing of the major application workflows is still required.
+
+## Known Limitations
+
+- Automated tests are not currently included.
+- Email verification and password reset functionality are not implemented.
+- Logout clears the authentication token on the client side; server-side token revocation is not implemented.
+- Render's free tier may introduce a delay when the backend wakes up after inactivity.
