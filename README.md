@@ -18,6 +18,7 @@ DevTrack is a MERN (MongoDB, Express, React, Node.js) workspace for tracking sof
 - **My Tasks:**
   - CRUD, with inline status changes and due-date tracking (overdue, today, upcoming)
   - filters by project, member, status and priority
+  - **Redundant Task Status Update Prevention:** Prevents unnecessary API requests and duplicate activity log entries when a user selects the task's current status again. Task updates and activity logs are created only when the status actually changes.
 - **Smart task assignment:**
   - tasks are assigned to members of the project's team using a searchable dropdown that shows the member's avatar and project role
   - the server rejects any assignee who is not on that project's team
@@ -185,6 +186,7 @@ I reviewed the generated findings to improve my understanding of the application
 - The source code was reviewed for API validation, authentication, authorization and error handling using Code0.
 - No automated test suite is currently configured in the repository.
 - Manual testing of the major application workflows is still required.
+- **Task Status Update Validation:** Verified that selecting the same status does not trigger an unnecessary API request or create a duplicate activity log entry. Confirmed that changing the status to a different value works correctly.
 
 ## Known Limitations
 
