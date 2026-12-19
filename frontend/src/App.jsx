@@ -3907,13 +3907,30 @@ async function handleDeleteTask(taskId) {
   }
 }
 async function handleUpdateTaskStatus(taskId, newStatus) {
+  // Find the current task
+  const currentTask = tasks.find(
+    (task) => task.id === taskId
+  );
+
+  // Prevent unnecessary API call
+  if (currentTask && currentTask.status === newStatus) {
+    return;
+  }
+
   try {
-    const res = await api.patch(`/tasks/${taskId}/status`, { status: newStatus });
+    const res = await api.patch(
+      `/tasks/${taskId}/status`,
+      { status: newStatus }
+    );
+
     setTasks((previousTasks) =>
       previousTasks.map((task) =>
-        task.id === taskId ? fromApiTask(res.data.task) : task
+        task.id === taskId
+          ? fromApiTask(res.data.task)
+          : task
       )
     );
+
     refreshActivities();
     notify(`Status changed to ${newStatus}`);
   } catch (error) {
