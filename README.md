@@ -2,8 +2,19 @@
 
 DevTrack is a MERN (MongoDB, Express, React, Node.js) workspace for tracking software projects, tasks, deployments and the people who work on them.
 
-- **Live app:** https://dev-track-gamma-weld.vercel.app
-- **API:** https://devtrack-igy5.onrender.com (health check: `/api/health`
+- **Live App:** https://dev-track-gamma-weld.vercel.app
+- **API:** https://devtrack-igy5.onrender.com
+- **API Health Check:** `/api/health`
+
+## Demo Instructions
+
+1. Open the [DevTrack Live Application](https://dev-track-gamma-weld.vercel.app).
+2. Register a new account or log in with an existing account.
+3. Explore the dashboard to view project statistics and recent activities.
+4. Create and manage projects and tasks.
+5. Assign tasks to project team members and update task statuses.
+6. Explore deployment management and team management features.
+7. Check the activity feed to review recorded workspace activities.
 
 ## Features
 
@@ -67,7 +78,7 @@ Prerequisites: Node.js 20 or later, and a MongoDB Atlas cluster (the free tier w
 ```bash
 # 1. Backend
 cd backend
-cp .env.example .env      # then fill in MONGO_URI and JWT_SECRET
+Copy-Item .env.example .env      # then fill in MONGO_URI and JWT_SECRET
 npm install
 npm run dev               # http://localhost:5000
 
@@ -161,44 +172,78 @@ All routes except `/api/health` and `/api/auth/register|login` need an `Authoriz
 | Dashboard     | `GET /api/dashboard/stats`                                                                                                                                                                                             |
 | Activity      | `GET /api/activities`                                                                                                                                                                                                  |
 
-
 ## AI-Assisted Development Experience (Code0)
 
-I used the Code0 VS Code extension to review and understand the DevTrack application.
+During the development of DevTrack, AI-assisted tools were used to understand application logic, review implementation approaches, and identify potential improvements.
 
-### Activities Performed
+### 1. Task Status Update Analysis
 
-1. **Architecture Analysis:** Reviewed the overall MERN architecture, frontend, backend, database and API communication.
-2. **Backend API Analysis:** Reviewed REST API endpoints, HTTP methods, controllers, CRUD operations and ownership checks.
-3. **Authentication & Authorization Review:** Reviewed registration, login, password hashing, JWT authentication, protected routes and logout.
-4. **MongoDB Models Review:** Examined Mongoose models, relationships, references, validation rules, indexes and deletion handling.
-5. **Testing & Bug Review:** Reviewed existing testing infrastructure, API validation, error handling and important application workflows.
+- Used Code0 to analyze the task status update functionality in the React frontend.
+- Reviewed the `handleUpdateTaskStatus` function and identified unnecessary API requests when a task's status was selected again without any change.
+- Evaluated a frontend guard-clause approach to prevent redundant requests.
+- Independently implemented and manually tested the solution to verify that selecting the current status does not generate unnecessary activity log entries.
 
-### How Code0 Helped
+**Outcome:** Improved task status handling and prevented redundant updates.
 
-Code0 helped me explore the existing codebase, understand implementation details and identify areas requiring further testing.
+### 2. Deployment Date Validation Review
 
-I reviewed the generated findings to improve my understanding of the application.
+- Used Code0 to begin reviewing deployment date validation.
+- Inspected backend resource validators and schema definitions.
+- Planned to examine empty dates, invalid date values, and frontend-backend validation consistency.
+- The frontend inspection was not completed during this session.
 
+**Outcome:** Identified deployment date validation as an area requiring further review.
+
+### 3. Project Architecture Exploration
+
+- Attempted to use Code0 to analyze the DevTrack MERN repository.
+- Prepared analysis requirements covering React components, Express APIs, MongoDB models, authentication, and frontend-backend communication.
+- The repository analysis could not be completed because Code0 required authentication.
+
+**Outcome:** Established the key architectural areas for review, but no completed architecture analysis was claimed.
+
+### Independent Verification
+
+The task status update improvement was independently implemented and manually tested. Other AI-assisted suggestions and analysis attempts were evaluated based on their available results.
 
 ## Testing
 
-- The source code was reviewed for API validation, authentication, authorization and error handling using Code0.
 - No automated test suite is currently configured in the repository.
-- Manual testing of the major application workflows is still required.
-- **Task Status Update Validation:** Verified that selecting the same status does not trigger an unnecessary API request or create a duplicate activity log entry. Confirmed that changing the status to a different value works correctly.
+- Major application workflows require manual verification.
+- **Task Status Update:** Verified that selecting the task's existing status does not trigger an unnecessary API request or create a duplicate activity log entry.
+- **Status Change:** Verified that selecting a different status updates the task correctly.
 
-## Known Limitations
+### Known Testing Limitations
 
 - Automated tests are not currently included.
-- Email verification and password reset functionality are not implemented.
-- Logout clears the authentication token on the client side; server-side token revocation is not implemented.
-- Render's free tier may introduce a delay when the backend wakes up after inactivity.
-
-
+- Not all application workflows have documented manual test results.
 
 ## Screenshots
 
 ### Dashboard
 
 ![DevTrack Dashboard](./screenshot/dashboard.png)
+
+### Projects
+
+![Projects Management](./screenshot/projects.png)
+
+### My Tasks
+
+![Task Management](./screenshot/my_tasks.png)
+
+### Deployment Management
+
+![Deployment Management](./screenshot/deployments.png)
+
+### Team Management
+
+![Team Management](./screenshot/team_management.png)
+
+### Activity Feed
+
+![Activity Feed](./screenshot/activity.png)
+
+### User Profile
+
+![User Profile](./screenshot/profile.png)
